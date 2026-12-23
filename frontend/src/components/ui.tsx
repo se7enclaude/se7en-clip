@@ -217,7 +217,7 @@ export function Segmented<T extends string>({
           role="tab"
           aria-selected={o.value === value}
           className={clsx("seg-opt", o.value === value && "active")}
-          style={size === "sm" ? { height: 26, fontSize: 10, padding: "0 12px" } : undefined}
+          style={size === "sm" ? { height: 30, fontSize: 12, padding: "0 12px" } : undefined}
           disabled={o.disabled}
           data-tip={o.tip}
           onClick={() => onChange(o.value)}
@@ -409,10 +409,10 @@ export function Modal({ open, onClose, title, eyebrow, children, actions, width 
             className="modal"
             role="dialog"
             style={width ? { width: `min(${width}px, 100%)` } : undefined}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.2, 0.9, 0.25, 1] }}
           >
             <div className="row" style={{ alignItems: "flex-start", gap: 16 }}>
               <div style={{ flex: 1, minWidth: 0 }}>

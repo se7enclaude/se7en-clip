@@ -183,7 +183,7 @@ export function ClipsPage() {
           {projects.map((p) => {
             const l = live[p.id];
             return (
-              <button key={p.id} className="clip-project card" onClick={() => setOpenId(p.id)}>
+              <button key={p.id} className={clsx("clip-project card", `is-${p.status}`)} onClick={() => setOpenId(p.id)}>
                 <div className="clip-project-thumb">{p.thumb ? <img src={localMediaUrl(p.thumb)} alt="" /> : <Clapperboard size={20} />}</div>
                 <div className="clip-project-body">
                   <div className="ellipsis" style={{ fontWeight: 600 }} title={p.name}>{p.name}</div>
@@ -279,6 +279,7 @@ function NewProject({ onCreated, onError }: { onCreated: (p: Project) => void; o
         </Button>
         <Button variant="primary" icon={<WandSparkles size={16} />} loading={sending} disabled={!isSource(source)} onClick={() => create(source)}>
           Trouver les clips
+          <span className="key" aria-hidden>Entrée</span>
         </Button>
       </div>
       {isPatreon(source) && (
@@ -368,7 +369,8 @@ function ProjectView({ id, live, onBack }: { id: string; live?: Live; onBack: ()
     <div className="page-inner wide">
       <PageHead
         eyebrow={
-          <button className="clip-back" onClick={onBack}>
+          <button className="clip-back" data-back onClick={onBack}>
+            <span className="key round" aria-hidden>B</span>
             <ArrowLeft size={13} /> Projets
           </button>
         }

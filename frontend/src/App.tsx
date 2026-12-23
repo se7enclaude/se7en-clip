@@ -1,11 +1,13 @@
 import { AlertOctagon } from "lucide-react";
-import { ReactNode, useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { DropOverlay } from "./components/DropOverlay";
+import { HintsBar } from "./components/HintsBar";
 import { SetupBanner } from "./components/SetupBanner";
 import { Splash } from "./components/Splash";
 import { Toasts } from "./components/Toasts";
 import { TopBar, Wordmark } from "./components/TopBar";
 import { Button, Modal } from "./components/ui";
+import { TAB_ORDER, useConsoleNav } from "./hooks/useConsoleNav";
 import { SHORTCUTS, useGlobalShortcuts } from "./hooks/useShortcuts";
 import { resolveLang, translate, useT } from "./i18n";
 import { UpdateBanner } from "./components/UpdateBanner";
@@ -65,6 +67,15 @@ export function App() {
   const [splash, setSplash] = useState(splashEnabled);
   const openHelp = useCallback(() => setHelp(true), []);
   useGlobalShortcuts(openHelp);
+  const pad = useConsoleNav(openHelp);
+  // sens du glissé entre deux écrans : vers la droite quand on avance dans les onglets, vers la gauche quand on recule
+  const lastPage = useRef(page);
+  const dir = useRef<1 | -1>(1);
+  if (lastPage.current !== page) {
+    const order = [...TAB_ORDER, "logs"];
+    dir.current = order.indexOf(page) < order.indexOf(lastPage.current) ? -1 : 1;
+    lastPage.current = page;
+  }
 
   useEffect(() => {
     bootstrap();
@@ -109,6 +120,7 @@ export function App() {
   const splashNode = splash && <Splash version={version} ready={ready || !!bootError} onDone={() => setSplash(false)} />;
   return (
     <>
+      <div className="ambient" aria-hidden />
       {body()}
       {splashNode}
     </>
@@ -138,7 +150,7 @@ export function App() {
         <div className="app" style={{ display: "grid", placeItems: "center" }}>
           {!splash && (
             <div className="col rise" style={{ alignItems: "center", gap: 16 }}>
-              <Wordmark size={44} />
+              <Wordmark size={40} />
               <span className="cursor-block" />
             </div>
           )}
@@ -150,11 +162,11 @@ export function App() {
     return (
       <div className="app">
         <TopBar onLogo={() => setSplash(true)} />
-        <main className="main">
+        <main className="main" data-dir={dir.current}>
           <UpdateBanner />
           <UpdateLaunchNotice blocked={splash} />
           <SetupBanner />
-          {/* Enter-only transition in CSS (design system: content rises 14px and fades in).
+          {/* Enter-only transition in CSS (console: the screen slides in and fades in).
             No exit animation, so a paused animation frame can never block navigation. */}
           {!KEEP_ALIVE.includes(page) && (
             <div key={page} className={`page page-enter ${bleed ? "page-bleed" : ""}`}>
@@ -170,6 +182,7 @@ export function App() {
             );
           })}
         </main>
+        <HintsBar pad={pad} onHelp={openHelp} />
         <Toasts />
         <DropOverlay />
         <Modal open={help} onClose={() => setHelp(false)} eyebrow="se7en" title={t("shortcuts.title")}>

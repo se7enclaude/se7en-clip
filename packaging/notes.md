@@ -1,11 +1,10 @@
-## se7en Clip 0.5.3
+## se7en Clip 0.6.0 — Nouvelle interface façon console
 
-- **Corrigé** : un lien mal formé ne rend plus l'appli toute blanche, il est simplement refusé.
-- **En direct** : les étapes et les clips s'affichent pendant l'analyse.
-- **« Arrêter » immédiat**, même pendant la transcription.
-- **Transcription gardée par vidéo** : la même vidéo n'est plus retranscrite dans un autre projet, et le temps restant est plus juste.
-- **Suppression de projet** : la vidéo téléchargée depuis un lien est supprimée aussi (jamais une vidéo de ton PC).
-- **Ménage** : les anciens installateurs de mise à jour sont nettoyés, et les outils (FFmpeg, Whisper…) s'arrêtent avec l'appli.
+- **Nouvelle interface façon console**, de la même famille que Seventh OS : nuit graphite, halo cyan, gros titres, boutons en relief et animations plus fluides.
+- **Clavier et manette** : flèches ou croix pour se déplacer, **A / Entrée** pour valider, **B / Échap** pour revenir, **LB / RB** (Q / E) pour changer d'onglet. L'élément choisi grossit et s'entoure de cyan.
+- **Touches rappelées** en bas de l'écran, et l'heure en haut.
+- **Thème** : le thème sombre « console » redevient le thème par défaut (le thème clair reste dans les Réglages).
+- **Corrigé** : Ctrl + 1, 2, 3 ouvrent bien Clips, File et Historique.
 
 Tes projets et tes réglages sont gardés.
 

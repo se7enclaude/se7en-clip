@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import "./styles/global.css";
-import "./styles/glass.css";
+import "./styles/console.css";
 
 // Block the browser's default "open the dropped file" navigation everywhere.
 window.addEventListener("dragover", (e) => e.preventDefault());

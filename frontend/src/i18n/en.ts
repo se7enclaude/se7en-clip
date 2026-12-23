@@ -477,7 +477,7 @@ export const en: Record<string, string> = {
 
   // shortcuts
   "shortcuts.title": "Shortcuts",
-  "shortcuts.nav": "Go to tab 1 to 9",
+  "shortcuts.nav": "Go to tab 1 to 3",
   "shortcuts.logs": "Open logs",
   "shortcuts.paste": "Paste a link (analyzed automatically)",
   "shortcuts.analyze": "Analyze the link",
@@ -1156,4 +1156,15 @@ export const en: Record<string, string> = {
   "stats.total": "{n} operations in total",
   "stats.creators": "Favourite creators",
   "trim.noCut": "Move the start / end markers (or press I and O) to choose what to keep.",
+  "hints.move": "Move",
+  "hints.select": "Select",
+  "hints.back": "Back",
+  "hints.tabs": "Switch tab",
+  "hints.pad": "Controller connected",
+  "hints.help": "Shortcuts",
+  "hints.enter": "Enter",
+  "hints.esc": "Esc",
+  "shortcuts.move": "Move (arrow keys or D-pad)",
+  "shortcuts.tabs": "Previous / next tab (LB / RB)",
+  "shortcuts.back": "Back (B)",
 };

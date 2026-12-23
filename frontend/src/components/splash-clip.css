@@ -1,6 +1,9 @@
 /* se7en Clip launch animation: the edit (see Splash.tsx). */
 .spk { --cyan: #22D3E6; position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: pointer; color: #fff; font-family: "Manrope", system-ui, sans-serif;
-  background: radial-gradient(70% 60% at 50% 45%, #0d2226 0%, #071113 65%, #040808 100%); }
+  /* fond de la console (Seventh OS) : nuit graphite, trame de points, halo cyan qui monte du sol */
+  background: radial-gradient(70% 45% at 50% 100%, rgba(34, 211, 230, .14) 0%, transparent 70%),
+    radial-gradient(1px 1px at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, #0C0E13 0%, #07080B 55%, #0A0B0F 100%); }
 
 /* film strip racing then braking */
 .spk-strip { position: absolute; left: 0; right: 0; top: 50%; height: 150px; margin-top: -75px; padding: 18px 0; background: #050909;

@@ -2,20 +2,20 @@ import { useEffect } from "react";
 import { Page, useApp } from "../store/app";
 
 export const SHORTCUTS: { keys: string; key: string }[] = [
-  { keys: "Ctrl + 1…9, 0", key: "shortcuts.nav" },
+  { keys: "← → ↑ ↓", key: "shortcuts.move" },
+  { keys: "Q / E", key: "shortcuts.tabs" },
+  { keys: "Esc", key: "shortcuts.back" },
+  { keys: "Ctrl + 1…3", key: "shortcuts.nav" },
   { keys: "Ctrl + ,", key: "shortcuts.settings" },
   { keys: "Ctrl + L", key: "shortcuts.logs" },
   { keys: "Ctrl + V", key: "shortcuts.paste" },
   { keys: "Enter", key: "shortcuts.analyze" },
-  { keys: "Ctrl + Enter", key: "shortcuts.download" },
-  { keys: "Ctrl + O", key: "shortcuts.import" },
-  { keys: "Ctrl + P", key: "shortcuts.preview" },
   { keys: "?", key: "shortcuts.help" },
   { keys: "Esc", key: "shortcuts.close" },
 ];
 
-// Same order as the numbered tabs (01 Télécharger … 10 Doublons; Ctrl+0 is the tenth)
-const PAGES: Page[] = ["download", "queue", "upscale", "convert", "trim", "studio", "subtitles", "player", "history", "duplicates", "stats"];
+// Same order as the tabs of the top bar (Clips, File, Historique)
+const PAGES: Page[] = ["clips", "queue", "history"];
 
 /** Global navigation shortcuts. Page-level shortcuts live in the pages. */
 export function useGlobalShortcuts(openHelp: () => void) {
@@ -27,9 +27,9 @@ export function useGlobalShortcuts(openHelp: () => void) {
       const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       if (e.ctrlKey && !e.shiftKey && !e.altKey) {
         const n = Number(e.key);
-        if (e.key >= "0" && e.key <= "9") {
+        if (e.key >= "1" && e.key <= String(PAGES.length)) {
           e.preventDefault();
-          setPage(PAGES[n === 0 ? 9 : n - 1]);
+          setPage(PAGES[n - 1]);
         } else if (e.key === ",") {
           e.preventDefault();
           setPage("settings");
